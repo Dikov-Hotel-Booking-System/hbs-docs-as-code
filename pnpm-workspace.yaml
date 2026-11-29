@@ -1,5 +1,10 @@
 allowBuilds:
+  '@scarf/scarf': false
+  '@tree-sitter-grammars/tree-sitter-yaml': false
   core-js: false
+  core-js-pure: false
+  tree-sitter: false
+  tree-sitter-json: false
 networkConcurrency: 8
 fetchRetries: 4
 fetchTimeout: 90000

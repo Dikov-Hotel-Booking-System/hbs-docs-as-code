@@ -26,7 +26,7 @@ try {
       .split('\0')
       .filter((entry) => /^100(644|755) blob /.test(entry))
       .map((entry) => entry.slice(entry.indexOf('\t') + 1))
-      .filter(isPublishedFile);
+      .filter((file) => isPublishedFile(file) || file === 'docs/openapi.yaml');
 
     if (!files.includes('README.md')) {
       throw new Error(`В master репозитория ${name} отсутствует README.md`);
