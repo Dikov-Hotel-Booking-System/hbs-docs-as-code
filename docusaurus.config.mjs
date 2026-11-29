@@ -1,9 +1,13 @@
+import { readFileSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { organization } from './projects.mjs';
+import remarkOpenApi from './scripts/remark-openapi.mjs';
 import remarkSourceLinks from './scripts/remark-source-links.mjs';
 
 const generatedDir = fileURLToPath(new URL('./.generated-docs/', import.meta.url));
+// Ревизии сбрасывают кэш Markdown при обновлении спецификации или ссылок на исходники.
+const revisions = JSON.parse(readFileSync(new URL('./.generated-docs/revisions.json', import.meta.url), 'utf8'));
 
 export default {
   title: 'Hotel Booking System',
@@ -31,7 +35,10 @@ export default {
       docs: {
         path: '.generated-docs',
         sidebarPath: './sidebars.mjs',
-        beforeDefaultRemarkPlugins: [[remarkSourceLinks, { generatedDir }]],
+        beforeDefaultRemarkPlugins: [
+          [remarkSourceLinks, { generatedDir, revisions }],
+          [remarkOpenApi, { generatedDir }],
+        ],
       },
       blog: false,
       theme: { customCss: './src/css/custom.css' },
@@ -45,5 +52,6 @@ export default {
         { href: `https://github.com/${organization}`, position: 'right', label: 'GitHub' },
       ],
     },
+    prism: { additionalLanguages: ['sql'] },
   },
 };

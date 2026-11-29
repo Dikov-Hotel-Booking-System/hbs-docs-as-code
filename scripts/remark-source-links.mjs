@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { relative, sep } from 'node:path';
 import { rewriteSourceUrl } from './source-files.mjs';
 
-export default function remarkSourceLinks({ generatedDir }) {
-  const revisions = JSON.parse(readFileSync(join(generatedDir, 'revisions.json'), 'utf8'));
+export default function remarkSourceLinks({ generatedDir, revisions }) {
 
   return (tree, file) => {
     const [repository, ...parts] = relative(generatedDir, file.path).split(sep);

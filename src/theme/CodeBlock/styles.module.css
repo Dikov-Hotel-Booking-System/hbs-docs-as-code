@@ -1,0 +1,158 @@
+.operation {
+  --api-border: var(--ifm-color-emphasis-200);
+  --api-surface: var(--ifm-background-surface-color);
+  --api-subtle: var(--ifm-color-emphasis-100);
+  --api-text: var(--ifm-font-color-base);
+  --api-muted: var(--ifm-color-emphasis-700);
+  --api-gutter: clamp(.75rem, 3vw, 1.25rem);
+  margin-block-end: var(--ifm-spacing-vertical);
+}
+
+.operation :global(.swagger-ui .information-container),
+.operation :global(.swagger-ui .scheme-container),
+.operation :global(.swagger-ui .opblock-tag),
+.operation :global(.swagger-ui .execute-wrapper:empty),
+.operation :global(.swagger-ui .opblock-section-header .tab-item:only-child .opblock-title span::after),
+.operation :global(.swagger-ui .parameters :is(input, select, textarea):disabled),
+.operation :global(.swagger-ui .responses-table:not(:has(tbody .response-col_links > :not(i))) .response-col_links),
+.operation :global(.swagger-ui .response-control-media-type__accept-message) {
+  display: none !important;
+}
+
+.operation :global(.swagger-ui .wrapper) {
+  padding-inline: 0 !important;
+}
+
+/* У Swagger UI повышена специфичность встроенной темы. */
+.operation :global(.swagger-ui .opblock) {
+  overflow: hidden;
+  border: 1px solid var(--api-border) !important;
+  border-radius: .75rem !important;
+  background: var(--api-surface) !important;
+  box-shadow: none !important;
+}
+
+.operation :global(.swagger-ui .opblock .opblock-summary) {
+  padding: .5rem .75rem !important;
+  border-bottom-color: var(--api-border) !important;
+  background: var(--api-subtle) !important;
+}
+
+.operation :global(.swagger-ui .opblock .opblock-summary-method) {
+  min-width: 3.25rem !important;
+  border-radius: .35rem !important;
+  text-shadow: none;
+}
+
+.operation :global(.swagger-ui .opblock.opblock-get .opblock-summary-method) {
+  background: #176359 !important;
+}
+
+.operation :global(.swagger-ui .opblock .opblock-section-header) {
+  min-height: auto !important;
+  padding: 1rem var(--api-gutter) .5rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.operation :global(.swagger-ui :is(.table-container, .responses-inner)) {
+  padding: 0 var(--api-gutter) 1rem !important;
+}
+
+.operation :global(.swagger-ui .responses-wrapper) {
+  border-top: 1px solid var(--api-border);
+}
+
+.operation :global(.swagger-ui :is(.parameters, .responses-table)) {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+
+.operation :global(.swagger-ui table tr),
+.operation :global(.swagger-ui table :is(th, td)) {
+  border: 0;
+  background: transparent;
+}
+
+.operation :global(.swagger-ui table thead .col_header) {
+  padding: .6rem .75rem;
+  border-bottom: 1px solid var(--api-border);
+  background: var(--api-subtle);
+  color: var(--api-muted) !important;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.operation :global(.swagger-ui .parameters .parameters-col_name) {
+  width: 34% !important;
+  min-width: 7rem !important;
+}
+
+.operation :global(.swagger-ui .responses-table .response-col_status) {
+  width: 4.5rem !important;
+}
+
+.operation :global(.swagger-ui table tbody td) {
+  padding: .75rem;
+  border-bottom: 1px solid var(--api-border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.operation :global(.swagger-ui table tbody tr:last-child td) {
+  border-bottom: 0;
+}
+
+.operation :global(.swagger-ui .opblock-summary-path),
+.operation :global(.swagger-ui .opblock-summary-description),
+.operation :global(.swagger-ui .opblock-section-header h4),
+.operation :global(.swagger-ui .parameter__name),
+.operation :global(.swagger-ui .renderedMarkdown p),
+.operation :global(.swagger-ui .tab li button),
+.operation :global(.swagger-ui .response-controls),
+.operation :global(.swagger-ui .json-schema-2020-12__title) {
+  color: var(--api-text) !important;
+}
+
+.operation :global(.swagger-ui :is(.parameter__in, .parameter__extension, .parameter__type, .json-schema-2020-12-expand-deep-button)) {
+  color: var(--api-muted) !important;
+}
+
+.operation :global(.swagger-ui .parameter__type .prop-format) {
+  color: inherit !important;
+}
+
+.operation :global(.swagger-ui :is(.opblock-control-arrow, .authorization__btn, .json-schema-2020-12-accordion) svg path) {
+  fill: var(--api-muted) !important;
+}
+
+.operation :global(.swagger-ui .json-schema-2020-12__attribute--primary) {
+  color: var(--ifm-color-primary) !important;
+}
+
+.operation :global(.swagger-ui .response-col_status) {
+  color: var(--ifm-color-primary) !important;
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 650;
+}
+
+.operation :global(.swagger-ui .response-controls select.content-type) {
+  appearance: auto !important;
+  max-width: 100%;
+  border: 1px solid var(--api-border) !important;
+  border-radius: .35rem;
+  background-color: var(--api-surface) !important;
+  background-image: none !important;
+  color: var(--api-text) !important;
+  box-shadow: none;
+}
+
+.operation :global(.swagger-ui .model-example .model-box),
+.operation :global(.swagger-ui .model-example .json-schema-2020-12) {
+  max-width: 100%;
+  border-radius: .5rem;
+  background: var(--api-subtle) !important;
+}
