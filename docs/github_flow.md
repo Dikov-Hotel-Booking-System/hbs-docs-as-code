@@ -33,7 +33,7 @@
    git push -u origin <имя_ветки>
    ```
 
-3. Открыть PR в `master`. После успешного CI можно слить свой PR.
+3. Открыть PR в `master`.
 
 ---
 
@@ -44,9 +44,6 @@
 | `Branch policy` | PR открыт из `feature/*` или `fix/*` этого репозитория. |
 | `Unit tests and build` | Юнит-тесты и сборка сайта Docusaurus. |
 | `Build Docker image` | Сборка образа с готовым сайтом. |
-
-Проверки обязательны для слияния. GitHub блокирует прямой и принудительный push
-в `master`, а также удаление ветки. CI собирает образ без публикации и деплоя.
 
 [Workflow CI](../.github/workflows/ci.yml) ·
 [Проверка PR](../.github/workflows/branch-policy.yml) ·
