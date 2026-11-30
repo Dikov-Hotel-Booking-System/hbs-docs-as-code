@@ -67,7 +67,8 @@
   display: table;
   width: 100%;
   margin: 0;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   line-height: 1.45;
 }
 
@@ -78,12 +79,23 @@
 }
 
 .operation :global(.swagger-ui table thead .col_header) {
-  padding: .6rem .75rem;
+  padding: .6rem .875rem !important;
   border-bottom: 1px solid var(--api-border);
   background: var(--api-subtle);
   color: var(--api-muted) !important;
   font-size: .75rem;
   font-weight: 650;
+}
+
+.operation :global(.swagger-ui table thead .col_header:first-child) {
+  border-start-start-radius: .5rem;
+  border-end-start-radius: .5rem;
+}
+
+.operation :global(.swagger-ui table thead .col_header:last-child),
+.operation :global(.swagger-ui .responses-table:not(:has(tbody .response-col_links > :not(i))) thead .response-col_description) {
+  border-start-end-radius: .5rem;
+  border-end-end-radius: .5rem;
 }
 
 .operation :global(.swagger-ui .parameters .parameters-col_name) {
@@ -96,7 +108,7 @@
 }
 
 .operation :global(.swagger-ui table tbody td) {
-  padding: .75rem;
+  padding: .75rem .875rem !important;
   border-bottom: 1px solid var(--api-border);
   vertical-align: top;
   overflow-wrap: anywhere;
