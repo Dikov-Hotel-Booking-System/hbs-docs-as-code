@@ -26,7 +26,7 @@ export default function CodeBlockWithOpenApi(props) {
             <SwaggerUI
               spec={spec}
               docExpansion="full"
-              defaultModelRendering="model"
+              defaultModelRendering="example"
               defaultModelsExpandDepth={-1}
               showCommonExtensions
               supportedSubmitMethods={[]}
