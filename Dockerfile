@@ -18,6 +18,7 @@ ARG HBS_DOCS_BUILD_ID=local
 RUN pnpm build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS web
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080
 
 FROM web AS ci
