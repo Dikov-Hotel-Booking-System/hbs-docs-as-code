@@ -1,6 +1,7 @@
 /node_modules/
 /.docusaurus/
 /.generated-docs/
+/.agents/skills/
 /.docs-sync-*/
 /.idea/
 /build/
